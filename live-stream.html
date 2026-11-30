@@ -977,10 +977,13 @@ async function fetchData() {
 
 // ── Language switching ──────────────────────────────────────
 function applyLang() {
-  document.documentElement.lang = lang;
+  // Lang is allowlisted only (CodeQL js/xss-through-dom).
+  const allowed = ['en', 'ru', 'es', 'fr', 'zh'];
+  document.documentElement.lang = allowed.includes(lang) ? lang : 'en';
   document.title = `${t('title')} · modelmarket.dev`;
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
-  document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = t(el.getAttribute('data-i18n-html')); if (v) el.innerHTML = v; });
+  // Plain text only — never feed i18n strings into innerHTML.
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = t(el.getAttribute('data-i18n-html')); if (v) el.textContent = v; });
   document.querySelectorAll('.langsw button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
 
   renderConn();
