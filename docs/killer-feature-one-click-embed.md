@@ -68,6 +68,6 @@ flowchart LR
 
 - Static bundle: [`widget.js`](../widget.js) / CDN on hub
 - Used by factory-shipped landings and desktop apps’ web demos
-- Pairs with **Zero-Trust Discovery** (hub) and **TEE Escrow** (plugins)
+- Pairs with **Zero-Trust Discovery** (hub) and **Verified Escrow** (hub)
 
 See also: [../README.md](../README.md) · [../../docs/killer-features.md](https://github.com/alexar76/aicom/blob/main/docs/killer-features.md)

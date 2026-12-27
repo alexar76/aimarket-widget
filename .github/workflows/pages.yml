@@ -28,6 +28,20 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
 
+      # The upload below packs _site, so it has to exist. The split into two jobs on
+      # 2026-11-22 dropped this step and every run since failed at the upload (tar: _site:
+      # Cannot open). demo.html, widget.js and themes.css must be there; a missing one fails
+      # the job here, with its name, instead of publishing a demo that cannot load.
+      - name: Build static demo site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp demo.html _site/index.html
+          cp widget.js themes.css _site/
+          if [ -f live-stream.html ]; then cp live-stream.html _site/; fi
+          if [ -d fonts ]; then cp -R fonts _site/fonts; fi
+          test -s _site/index.html && test -s _site/widget.js && test -s _site/themes.css
+
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5.0.0
 
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
